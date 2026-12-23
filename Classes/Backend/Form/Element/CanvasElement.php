@@ -12,8 +12,10 @@ use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
+use TYPO3\CMS\Core\SystemResource\Publishing\SystemResourcePublisherInterface;
+use TYPO3\CMS\Core\SystemResource\Publishing\UriGenerationOptions;
+use TYPO3\CMS\Core\SystemResource\SystemResourceFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\Utility\PathUtility;
 use TYPO3\CMS\Core\Utility\StringUtility;
 use WapplerSystems\Herobuilder\Domain\Composition;
 use WapplerSystems\Herobuilder\Service\TemplateStorage;
@@ -54,6 +56,8 @@ class CanvasElement extends AbstractFormElement
     public function __construct(
         private readonly HashService $hashService,
         private readonly IconFactory $iconFactory,
+        private readonly SystemResourceFactory $systemResourceFactory,
+        private readonly SystemResourcePublisherInterface $resourcePublisher,
     ) {}
 
     public function render(): array
@@ -153,8 +157,14 @@ class CanvasElement extends AbstractFormElement
             'linkProxyName' => $linkProxyName,
             'templatePid' => GeneralUtility::makeInstance(TemplateStorage::class)->pidFor((int)($this->data['effectivePid'] ?? $this->data['databaseRow']['pid'] ?? 0)),
             'value' => $itemValue,
-            'moveableUrl' => PathUtility::getPublicResourceWebPath(
-                'EXT:herobuilder/Resources/Public/JavaScript/Vendor/moveable.min.js'
+            // Same URL the deprecated PathUtility::getPublicResourceWebPath() produced:
+            // site-path prefixed, no cache busting.
+            'moveableUrl' => (string)$this->resourcePublisher->generateUri(
+                $this->systemResourceFactory->createPublicResource(
+                    'EXT:herobuilder/Resources/Public/JavaScript/Vendor/moveable.min.js'
+                ),
+                $this->data['request'] ?? null,
+                new UriGenerationOptions(cacheBusting: false),
             ),
         ];
 
