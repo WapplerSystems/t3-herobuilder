@@ -13,8 +13,8 @@ export** (ImageMagick), and a **live preview rendered with the real frontend CSS
 
 - **Extension key:** `herobuilder`
 - **Content element (CType):** `herobuilder`
-- **TYPO3:** 12.4 · **PHP:** ≥ 8.1
-- **State:** beta (0.1.0)
+- **Composer package:** `wapplersystems/herobuilder`
+- **TYPO3:** 14.3 LTS · **PHP:** ≥ 8.3
 
 ## Demo
 
@@ -241,9 +241,10 @@ Field notes:
 
 ```bash
 composer require wapplersystems/herobuilder
-vendor/bin/typo3 extension:setup   # or activate in the Extension Manager
+vendor/bin/typo3 extension:setup
 ```
 
+The rendering TypoScript is loaded automatically; no static template or site set is needed.
 Then add a **Hero Builder** content element on any page and open its *Collages* tab.
 
 ---

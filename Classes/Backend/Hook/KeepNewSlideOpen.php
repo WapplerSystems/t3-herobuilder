@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace WapplerSystems\Herobuilder\Backend\Hook;
 
 use TYPO3\CMS\Backend\Utility\BackendUtility;
-use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Core\Environment;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 
@@ -38,7 +37,7 @@ final class KeepNewSlideOpen
             return;
         }
         $user = $dataHandler->BE_USER;
-        if (!$user instanceof BackendUserAuthentication || !is_array($user->user ?? null)) {
+        if (!is_array($user->user ?? null)) {
             return;
         }
         $newest = [];

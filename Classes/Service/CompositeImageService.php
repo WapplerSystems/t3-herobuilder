@@ -360,8 +360,8 @@ final class CompositeImageService
         $best = 'lg';
         $bestDiff = INF;
         foreach (Composition::DEFAULT_STAGE_RATIOS as $bp => $ratio) {
-            $parts = explode(':', $ratio);
-            $r = ((float)($parts[1] ?? 0)) > 0 ? (float)$parts[0] / (float)$parts[1] : 1.0;
+            [$w, $h] = explode(':', $ratio);
+            $r = (float)$w / (float)$h;
             $diff = abs($r - $targetRatio);
             if ($diff < $bestDiff) {
                 $bestDiff = $diff;
@@ -377,10 +377,8 @@ final class CompositeImageService
     private function ratio(string $breakpoint): array
     {
         $ratio = Composition::DEFAULT_STAGE_RATIOS[$breakpoint] ?? '21:9';
-        $parts = explode(':', $ratio);
-        $w = (float)($parts[0] ?? 21);
-        $h = (float)($parts[1] ?? 9);
-        return [(int)max(1, round($w)), (int)max(1, round($h))];
+        [$w, $h] = explode(':', $ratio);
+        return [(int)max(1, round((float)$w)), (int)max(1, round((float)$h))];
     }
 
     private function magickBinary(): ?string

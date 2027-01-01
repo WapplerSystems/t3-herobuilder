@@ -69,7 +69,7 @@ final class CompositionProcessor implements DataProcessorInterface
         array $processedData
     ): array {
         $targetVariableName = (string)($processorConfiguration['as'] ?? 'collage');
-        $row = $processedData['data'] ?? $cObj->data ?? [];
+        $row = $processedData['data'] ?? $cObj->data;
 
         $processedData[$targetVariableName] = $this->expand($row, $processorConfiguration['stages'] ?? []);
 
@@ -98,7 +98,7 @@ final class CompositionProcessor implements DataProcessorInterface
         $tsConfigStages = $pid > 0
             ? Composition::parseTsConfigStages((array)(BackendUtility::getPagesTSconfig($pid)['tx_herobuilder.']['stages.'] ?? []))
             : [];
-        $override = array_replace_recursive(is_array($stagesOverride) ? $stagesOverride : [], $tsConfigStages);
+        $override = array_replace_recursive($stagesOverride, $tsConfigStages);
         $stages = Composition::stageConfig(
             $override,
             Composition::normalizeStageMode($stageMode ?? $this->stageModeOf((int)($row['content_uid'] ?? 0)))
@@ -187,7 +187,7 @@ final class CompositionProcessor implements DataProcessorInterface
                 // editor shows it (placeholder). Only a text entered on the layer overrides it.
                 'alt' => $isText ? '' : (trim((string)($layer['alt'] ?? '')) !== ''
                     ? trim((string)$layer['alt'])
-                    : (string)($file?->getProperty('alternative') ?? '')),
+                    : (string)($file->getProperty('alternative') ?? '')),
                 'link' => (string)($layer['link'] ?? ''),
                 'crop' => $crop,
                 'image' => $image,
@@ -354,7 +354,7 @@ final class CompositionProcessor implements DataProcessorInterface
         }
         // Stage height in vw = 100 × H / W of the ratio.
         $parts = array_map('floatval', explode(':', $stage['ratio']));
-        if (($parts[0] ?? 0) <= 0 || ($parts[1] ?? 0) <= 0) {
+        if ($parts[0] <= 0 || ($parts[1] ?? 0) <= 0) {
             return $vw . 'vw';
         }
         $coverVw = $h / 100 * (100 * $parts[1] / $parts[0]) * $aspect;

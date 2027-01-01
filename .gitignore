@@ -1,0 +1,8 @@
+.idea
+.vscode
+.Build/
+composer.lock
+/.cache/
+/var/
+/public/
+/Documentation-GENERATED-temp/
