@@ -16,6 +16,10 @@ export** (ImageMagick), and a **live preview rendered with the real frontend CSS
 - **TYPO3:** 12.4 · **PHP:** ≥ 8.1
 - **State:** beta (0.1.0)
 
+## Demo
+
+Live demo on the TYPO3 v14 playground: <https://v14.typo3-playground.wappler.systems/hero-builder>
+
 ---
 
 ## Table of contents
