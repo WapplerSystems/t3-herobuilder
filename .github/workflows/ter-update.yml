@@ -1,0 +1,41 @@
+name: TER details
+
+# Sets the links shown on extensions.typo3.org (repository, issues, manual,
+# Composer name). Run by hand whenever one of them changes. docs.typo3.org
+# only renders the manual once the repository link is set here.
+on:
+  workflow_dispatch:
+
+jobs:
+  ter-update:
+    name: Update TER details
+    runs-on: ubuntu-latest
+    env:
+      TYPO3_EXTENSION_KEY: 'herobuilder'
+      TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+      TYPO3_API_USERNAME: ${{ secrets.TYPO3_API_USERNAME }}
+      TYPO3_API_PASSWORD: ${{ secrets.TYPO3_API_PASSWORD }}
+
+    steps:
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.2'
+          extensions: intl, mbstring, xml, soap, zip, curl
+
+      - name: Install EXT:tailor
+        run: composer global require typo3/tailor --prefer-dist --no-progress
+
+      # docs.typo3.org renders each release tag as <major>.<minor> and has no
+      # "stable" alias for packages, so the manual link follows the newest tag.
+      - name: Update details of EXT:${{ env.TYPO3_EXTENSION_KEY }}
+        run: |
+          DOCS_VERSION=$(git ls-remote --tags --refs --sort=-v:refname "https://github.com/${{ github.repository }}" \
+            | sed 's#.*refs/tags/##' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -1 | cut -d. -f1,2)
+          test -n "$DOCS_VERSION"
+          php "$(composer global config bin-dir --absolute --quiet)/tailor" ter:update ${{ env.TYPO3_EXTENSION_KEY }} \
+            --composer=wapplersystems/herobuilder \
+            --repository=https://github.com/WapplerSystems/t3-herobuilder \
+            --issues=https://github.com/WapplerSystems/t3-herobuilder/issues \
+            --manual=https://docs.typo3.org/p/wapplersystems/herobuilder/${DOCS_VERSION}/en-us/ \
+            --tags=hero,header,carousel,slider,drag-and-drop,bootstrap
