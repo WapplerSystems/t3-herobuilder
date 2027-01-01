@@ -74,7 +74,7 @@ final class PreviewController
             // Themes may force a scrollbar (body{overflow-y:scroll}); it would take 15px of width.
             . ($canvas ? 'html,body{overflow:hidden;}' : '')
             . '.herobuilder-carousel .hb-stage{width:100%;}'
-            . (string)($slide['css'] ?? '');
+            . $slide['css'];
 
         return new HtmlResponse($this->document($request, $body, $css, $pid, $canvas));
     }

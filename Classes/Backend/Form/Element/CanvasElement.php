@@ -365,7 +365,7 @@ class CanvasElement extends AbstractFormElement
     {
         $parts = array_map('floatval', explode(':', $stage['ratio']));
         $w = (float)$stage['width'];
-        if (($parts[0] ?? 0) <= 0 || ($parts[1] ?? 0) <= 0 || $w <= 0) {
+        if ($parts[0] <= 0 || ($parts[1] ?? 0) <= 0 || $w <= 0) {
             return [(int)$w, 0];
         }
         $h = $w * $parts[1] / $parts[0];
