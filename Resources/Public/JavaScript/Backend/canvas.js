@@ -2179,7 +2179,8 @@ export default class HerobuilderCanvas {
       return;
     }
     const message = { type: "hb-replay", layer: index };
-    const post = () => this.previewFrame.contentWindow?.postMessage(message, "*");
+    // The preview is a srcdoc frame without sandbox, so it shares the backend origin.
+    const post = () => this.previewFrame.contentWindow?.postMessage(message, window.location.origin);
     const afterLoad = (send) => {
       this.previewFrame.addEventListener("load", () => send && post(), { once: true });
     };
