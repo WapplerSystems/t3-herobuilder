@@ -10,6 +10,10 @@
             "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/WapplerSystems/t3-herobuilder/issues",
+        "source": "https://github.com/WapplerSystems/t3-herobuilder"
+    },
     "require": {
         "php": ">=8.3",
         "typo3/cms-core": "^14.3",
@@ -17,9 +21,32 @@
         "typo3/cms-frontend": "^14.3",
         "typo3/cms-fluid-styled-content": "^14.3"
     },
+    "require-dev": {
+        "wapplersystems/typo3-security": "dev-main"
+    },
+    "repositories": [
+        {
+            "name": "typo3-security",
+            "type": "vcs",
+            "url": "https://github.com/WapplerSystems/typo3-security"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "WapplerSystems\\Herobuilder\\": "Classes/"
+        }
+    },
+    "scripts": {
+        "security": "typo3-security"
+    },
+    "config": {
+        "sort-packages": true,
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin",
+        "allow-plugins": {
+            "phpstan/extension-installer": true,
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
         }
     },
     "extra": {

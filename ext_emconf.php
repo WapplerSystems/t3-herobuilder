@@ -12,7 +12,9 @@ $EM_CONF['herobuilder'] = [
     'constraints' => [
         'depends' => [
             'typo3' => '14.3.0-14.3.99',
-            'fluid_styled_content' => '',
+            'backend' => '14.3.0-14.3.99',
+            'frontend' => '14.3.0-14.3.99',
+            'fluid_styled_content' => '14.3.0-14.3.99',
         ],
         'conflicts' => [],
         'suggests' => [],
